@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quest Board</title>
+    <meta name="theme-color" content="#0b0f1f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="theme-space">
+    <div class="video-bg" aria-hidden="true">
+      <video
+        id="hyperspaceVideo"
+        class="bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="assets/hyperspace-poster.svg"
+      >
+        <source id="backgroundSource" src="assets/hyperspace-loop.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div>
+            <p class="brand-title">Quest Board</p>
+            <p class="brand-subtitle" id="themeTagline">Star Wars Mode</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="control-button" id="soundToggle" aria-pressed="true">
+            Sound: On
+          </button>
+          <div class="theme-switch">
+            <button class="theme-button is-active" data-theme="space">Star Wars</button>
+            <button class="theme-button" data-theme="wizard">Wizard</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 id="heroTitle">Youngling, your missions await.</h1>
+          <p id="heroBody"></p>
+        </div>
+        <div class="hero-crest" aria-hidden="true">
+          <div class="crest-core"></div>
+          <div class="crest-ring"></div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel missions">
+          <div class="panel-header">
+            <h2>Mission Board</h2>
+            <p id="missionSubtitle">Five quick missions. One epic finale.</p>
+          </div>
+          <ul class="task-list" id="taskList"></ul>
+        </div>
+
+        <div class="panel rewards">
+          <div class="panel-header">
+            <h2 id="rewardTitle">Saber Assembly</h2>
+            <p id="rewardSubtitle">Parts collected today</p>
+          </div>
+          <div class="reward-meter">
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill"></div>
+            </div>
+            <div class="meter-count" id="meterCount">0 / 5</div>
+          </div>
+          <div class="reward-grid" id="rewardGrid"></div>
+          <button class="celebrate" id="celebrateButton" disabled>
+            Unlock Finale
+          </button>
+          <div class="parent-corner">
+            <button class="link-button" id="editTasks">Edit Missions</button>
+            <button class="link-button" id="resetDay">Reset Today</button>
+            <span>Parent corner</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="finale" id="finale" aria-hidden="true">
+      <div class="finale-card finale-cinematic">
+        <audio id="finaleAudio" preload="auto">
+          <source src="assets/Short.mp3" type="audio/mpeg" />
+        </audio>
+        <div class="saber-stage">
+          <img class="saber-part part-emitter" data-part="emitter" src="assets/Emitter.png" alt="Emitter" />
+          <img class="saber-part part-hilt" data-part="hilt" src="assets/hilt.png" alt="Hilt" />
+          <img class="saber-part part-grip" data-part="grip" src="assets/Kyber.png" alt="Kyber crystal" />
+          <img class="saber-part part-pommel" data-part="pommel" src="assets/Pommel.png" alt="Pommel" />
+          <img class="saber-part part-crystal" data-part="crystal" src="assets/saber.png" alt="Saber" />
+          <img class="saber-blade" src="assets/blade.svg" alt="" />
+        </div>
+        <div class="wizard-stage">
+          <img class="wizard-part part-wand" src="assets/wand.png" alt="Wand" />
+          <img class="wizard-part part-hat" src="assets/hat.jpg" alt="Wizard hat" />
+          <img class="wizard-part part-mcg" src="assets/mcg.png" alt="Spellbook" />
+          <img class="wizard-part part-wizard" src="assets/wizard.png" alt="Wizard" />
+          <img class="wizard-part part-castle" src="assets/castle.png" alt="Castle" />
+        </div>
+        <video
+          id="finaleVideo"
+          class="finale-video"
+          muted
+          playsinline
+        >
+          <source id="finaleSource" src="assets/finale-assembly.mp4" type="video/mp4" />
+        </video>
+        <div class="jedi-figure" aria-hidden="true"></div>
+        <h2 id="finaleTitle">Congratulations!</h2>
+        <p id="finaleBody">You assembled the saber. The order is proud.</p>
+        <button class="control-button" id="closeFinale">Play Again</button>
+      </div>
+    </div>
+
+    <div class="modal" id="taskEditor" aria-hidden="true">
+      <div class="modal-card">
+        <h2>Mission Setup</h2>
+        <p>Update the five daily missions. Keep them short and clear.</p>
+        <form id="taskForm"></form>
+        <div class="modal-actions">
+          <button class="control-button" id="saveTasks" type="button">Save</button>
+          <button class="link-button" id="cancelTasks" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
