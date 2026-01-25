@@ -1,4 +1,4 @@
-const CACHE_NAME = "quest-board-v22";
+const CACHE_NAME = "quest-board-v26";
 const ASSETS = [
   "./index.html",
   "./styles.css",
@@ -14,15 +14,16 @@ const ASSETS = [
   "./assets/mcg.png",
   "./assets/wizard.png",
   "./assets/castle.png",
+  "./assets/DiscoMilliesabers.mp4",
   "./assets/Kid Wizard.mp4",
   "./assets/Magic Castle.mp4",
-  "./assets/Short.mp3",
-  "./assets/emitter.svg",
-  "./assets/hilt.svg",
-  "./assets/grip.svg",
-  "./assets/pommel.svg",
-  "./assets/crystal.svg",
+  "./assets/Wizard background.mp4",
+  "./assets/starwars bg2.mp4",
+  "./assets/finale-assembly.mp4",
+  "./assets/hyperspace-loop.mp4",
   "./assets/blade.svg",
+  "./assets/hyperspace-poster.svg",
+  "./assets/Short.mp3",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png"
@@ -51,13 +52,12 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) =>
-      cached ||
-      fetch(event.request).then((response) => {
+    fetch(event.request)
+      .then((response) => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         return response;
       })
-    )
+      .catch(() => caches.match(event.request))
   );
 });

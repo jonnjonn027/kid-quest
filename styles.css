@@ -134,6 +134,16 @@ body.theme-wizard .app::before {
   border-radius: 18px;
   background: linear-gradient(140deg, var(--accent), #ffffff);
   box-shadow: 0 0 20px var(--glow);
+  border: none;
+  cursor: pointer;
+  background-image: url("apple-touch-icon.png");
+  background-size: cover;
+  background-blend-mode: screen;
+}
+
+.brand-mark:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
 }
 
 .brand-title {

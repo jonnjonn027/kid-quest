@@ -72,6 +72,16 @@ const wizardParts = [
   { id: "castle", label: "Castle", src: "assets/castle.png" }
 ];
 
+const finaleVideos = {
+  space: ["assets/finale-assembly.mp4", "assets/DiscoMilliesabers.mp4"],
+  wizard: ["assets/Kid Wizard.mp4"]
+};
+
+const backgroundVariants = {
+  space: ["assets/hyperspace-loop.mp4", "assets/starwars bg2.mp4"],
+  wizard: ["assets/Magic Castle.mp4", "assets/Wizard background.mp4"]
+};
+
 const storageKey = "kidQuestState";
 const todayStamp = () => new Date().toISOString().slice(0, 10);
 
@@ -87,6 +97,7 @@ const mergeTasks = (savedTasks = [], resetDone = false) =>
 
 const defaultState = {
   theme: "space",
+  bgIndex: { space: 0, wizard: 0 },
   soundOn: true,
   lastDate: todayStamp(),
   tasks: mergeTasks([], true)
@@ -125,6 +136,7 @@ const themeTagline = document.getElementById("themeTagline");
 const soundToggle = document.getElementById("soundToggle");
 const resetDay = document.getElementById("resetDay");
 const themeButtons = document.querySelectorAll(".theme-button");
+const bgToggle = document.getElementById("bgToggle");
 const finale = document.getElementById("finale");
 const closeFinale = document.getElementById("closeFinale");
 const taskEditor = document.getElementById("taskEditor");
@@ -228,13 +240,14 @@ const renderTheme = () => {
     }
   }
   if (backgroundSource) {
-    backgroundSource.src =
-      state.theme === "wizard" ? "assets/Magic Castle.mp4" : "assets/hyperspace-loop.mp4";
+    const list = backgroundVariants[state.theme] || backgroundVariants.space;
+    const idx = state.bgIndex?.[state.theme] ?? 0;
+    backgroundSource.src = encodeURI(list[idx % list.length]);
     if (hyperspaceVideo) hyperspaceVideo.load();
   }
   if (finaleSource) {
-    finaleSource.src =
-      state.theme === "wizard" ? "assets/Kid Wizard.mp4" : "assets/finale-assembly.mp4";
+    const list = finaleVideos[state.theme] || finaleVideos.space;
+    finaleSource.src = list[0];
     if (finaleVideo) finaleVideo.load();
   }
   updateBackgroundAudio();
@@ -369,6 +382,19 @@ themeButtons.forEach((button) => {
   });
 });
 
+if (bgToggle) {
+  bgToggle.addEventListener("click", () => {
+    const list = backgroundVariants[state.theme] || backgroundVariants.space;
+    const current = state.bgIndex?.[state.theme] ?? 0;
+    state.bgIndex = {
+      ...(state.bgIndex || {}),
+      [state.theme]: (current + 1) % list.length
+    };
+    playSound("confirm");
+    updateAll();
+  });
+}
+
 celebrateButton.addEventListener("click", () => {
   ensureAudio();
   if (state.theme === "space" && state.soundOn && finaleAudio) {
@@ -389,6 +415,12 @@ celebrateButton.addEventListener("click", () => {
   sprinkleConfetti();
   finale.classList.add("is-visible");
   finale.setAttribute("aria-hidden", "false");
+  if (finaleSource) {
+    const list = finaleVideos[state.theme] || finaleVideos.space;
+    const pick = list[Math.floor(Math.random() * list.length)];
+    finaleSource.src = pick;
+    if (finaleVideo) finaleVideo.load();
+  }
   saberStage.classList.remove("assemble");
   saberStage.querySelectorAll(".saber-part").forEach((part) => {
     part.style.setProperty("--spin", `${Math.floor(Math.random() * 30 - 15)}deg`);
@@ -617,6 +649,7 @@ const playFinaleVideo = () => {
   if (!finaleVideo || !finaleCard) return false;
   const source = finaleVideo.querySelector("source");
   if (!source || !source.src) return false;
+  finaleVideo.currentTime = 0;
   const playPromise = finaleVideo.play();
   finaleCard.classList.add("has-video");
   if (playPromise && typeof playPromise.catch === "function") {
@@ -663,7 +696,17 @@ const resetFinaleVideo = () => {
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    navigator.serviceWorker.register("service-worker.js").then((registration) => {
+      registration.addEventListener("updatefound", () => {
+        const newWorker = registration.installing;
+        if (!newWorker) return;
+        newWorker.addEventListener("statechange", () => {
+          if (newWorker.state === "activated") {
+            window.location.reload();
+          }
+        });
+      });
+    }).catch(() => {});
   });
 }
 
@@ -673,6 +716,12 @@ if (finaleAudio) {
   const source = finaleAudio.querySelector("source");
   if (source && source.src) finaleAudio.src = source.src;
   finaleAudio.load();
+}
+if (finaleVideo) {
+  finaleVideo.addEventListener("ended", () => {
+    finaleCard?.classList.remove("has-video");
+    finaleVideo.currentTime = 0;
+  });
 }
 
 const unlockMedia = () => {
