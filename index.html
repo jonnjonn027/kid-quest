@@ -29,7 +29,7 @@
     <main class="app">
       <header class="topbar">
         <div class="brand">
-          <button class="brand-mark" id="bgToggle" type="button" aria-label="Change background"></button>
+          <div class="brand-mark" aria-hidden="true"></div>
           <div>
             <p class="brand-title">Quest Board</p>
             <p class="brand-subtitle" id="themeTagline">Star Wars Mode</p>
@@ -51,10 +51,10 @@
           <h1 id="heroTitle">Youngling, your missions await.</h1>
           <p id="heroBody"></p>
         </div>
-        <div class="hero-crest" aria-hidden="true">
+        <button class="hero-crest" id="bgToggle" type="button" aria-label="Change background">
           <div class="crest-core"></div>
           <div class="crest-ring"></div>
-        </div>
+        </button>
       </section>
 
       <section class="grid">
@@ -89,6 +89,8 @@
         </div>
       </section>
     </main>
+
+    <button class="hide-toggle" id="hideToggle" type="button" aria-pressed="false">Hide</button>
 
     <div class="finale" id="finale" aria-hidden="true">
       <div class="finale-card finale-cinematic">

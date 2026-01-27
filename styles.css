@@ -100,6 +100,12 @@ body.theme-wizard #starfield {
   margin: 0 auto;
 }
 
+.app.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
 .app::before {
   content: "";
   position: fixed;
@@ -134,16 +140,6 @@ body.theme-wizard .app::before {
   border-radius: 18px;
   background: linear-gradient(140deg, var(--accent), #ffffff);
   box-shadow: 0 0 20px var(--glow);
-  border: none;
-  cursor: pointer;
-  background-image: url("apple-touch-icon.png");
-  background-size: cover;
-  background-blend-mode: screen;
-}
-
-.brand-mark:focus {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
-  outline-offset: 3px;
 }
 
 .brand-title {
@@ -252,6 +248,15 @@ body.theme-wizard .app::before {
   place-items: center;
   transform: translate3d(var(--parallax-crest-x), var(--parallax-crest-y), 0);
   transition: transform 0.3s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-crest:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 4px;
 }
 
 .crest-core {
@@ -786,4 +791,18 @@ body.theme-wizard .jedi-figure {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+.hide-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
 }

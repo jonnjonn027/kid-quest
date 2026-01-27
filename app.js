@@ -137,6 +137,7 @@ const soundToggle = document.getElementById("soundToggle");
 const resetDay = document.getElementById("resetDay");
 const themeButtons = document.querySelectorAll(".theme-button");
 const bgToggle = document.getElementById("bgToggle");
+const hideToggle = document.getElementById("hideToggle");
 const finale = document.getElementById("finale");
 const closeFinale = document.getElementById("closeFinale");
 const taskEditor = document.getElementById("taskEditor");
@@ -392,6 +393,15 @@ if (bgToggle) {
     };
     playSound("confirm");
     updateAll();
+  });
+}
+
+if (hideToggle) {
+  hideToggle.addEventListener("click", () => {
+    const app = document.querySelector(".app");
+    const hidden = app?.classList.toggle("is-hidden");
+    hideToggle.textContent = hidden ? "Show" : "Hide";
+    hideToggle.setAttribute("aria-pressed", hidden ? "true" : "false");
   });
 }
 

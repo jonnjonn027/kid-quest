@@ -1,4 +1,4 @@
-const CACHE_NAME = "quest-board-v26";
+const CACHE_NAME = "quest-board-v28";
 const ASSETS = [
   "./index.html",
   "./styles.css",
